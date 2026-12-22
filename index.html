@@ -1,62 +1,33 @@
-﻿<!doctype html><html lang="zh-Hant"><head><meta name="ms-sp-authoring-source" content="agent"><style data-sp-site-theme>:root{--colorBrandBackground:#0078d4;--colorBrandBackgroundHover:#106ebe;--colorBrandBackground2:#eff6fc;--colorBrandForeground1:#0078d4;--colorNeutralForeground1:#323130;--colorNeutralForeground2:#605e5c;--colorNeutralForegroundOnBrand:#ffffff;--colorNeutralBackground1:#ffffff;--colorNeutralBackground2:#faf9f8;--colorNeutralStroke1:#d2d0ce;--fontFamily:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中日口譯免費測試版</title><style>body{font-family:-apple-system,system-ui,sans-serif;background:#eef3f9;color:#17263a;margin:0;padding:16px}main{max-width:600px;margin:auto;background:white;border-radius:18px;padding:20px}button,textarea{font:inherit}button{border:0;border-radius:12px;background:#1457bd;color:white;padding:14px;margin:5px 3px;cursor:pointer}button.secondary{background:#3c526d}textarea{width:100%;box-sizing:border-box;min-height:95px;border:1px solid #aab8c9;border-radius:10px;padding:12px;font-size:18px}label{display:block;font-weight:700;margin:18px 0 8px}.box{background:#eaf3ff;border-radius:12px;padding:14px;min-height:55px;white-space:pre-wrap;font-size:20px}#status{color:#075985;font-weight:600}small{color:#45566a;line-height:1.6}button:focus-visible,textarea:focus-visible{outline:3px solid orange}</style></head><body><main><h2>🎙️ 中日雙向口譯｜免費測試版</h2><p>免費線上翻譯 · 常用工作句型 · 語音朗讀</p><button id="zh">中文 → 日本語</button><button id="ja" class="secondary">日本語 → 繁體中文</button><p id="mode">目前：中文 → 日文</p><label for="input">原文（可用 iPhone 鍵盤麥克風輸入）</label><textarea id="input" placeholder="點選此處，使用 iPhone 鍵盤上的麥克風口述，或輸入文字"></textarea><div><button id="mic">🎤 嘗試網頁語音辨識</button><button id="translate">翻譯</button></div><p id="status" role="status" aria-live="polite">準備就緒</p><label>翻譯字幕</label><div class="box" id="output" aria-live="polite">等待輸入</div><button id="speak">🔊 朗讀譯文</button><button id="stop" class="secondary">停止播放</button><label>雙語紀錄</label><div id="history" class="box" style="font-size:15px">尚無紀錄</div><button id="save" class="secondary">下載紀錄</button><p><small>注意：內建句型以外的句子，若瀏覽器沒有內建翻譯功能，會傳送到第三方服務 MyMemory 翻譯，請勿輸入機密、客戶或個人資料。免費額度約每日 5,000 字元，機器翻譯結果請自行確認。iPhone Safari 可能不支援網頁語音辨識，請改用鍵盤聽寫。語音朗讀可能需點擊按鈕。</small></p></main><script>
+﻿<!doctype html><html lang="zh-Hant"><head><meta name="ms-sp-authoring-source" content="agent"><style data-sp-site-theme>:root{--colorBrandBackground:#0078d4;--colorBrandBackgroundHover:#106ebe;--colorBrandBackground2:#eff6fc;--colorBrandForeground1:#0078d4;--colorNeutralForeground1:#323130;--colorNeutralForeground2:#605e5c;--colorNeutralForegroundOnBrand:#ffffff;--colorNeutralBackground1:#ffffff;--colorNeutralBackground2:#faf9f8;--colorNeutralStroke1:#d2d0ce;--fontFamily:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中日口譯免費測試版</title><style>body{font-family:-apple-system,system-ui,sans-serif;background:#eef3f9;color:#17263a;margin:0;padding:16px}main{max-width:600px;margin:auto;background:white;border-radius:18px;padding:20px}button,textarea{font:inherit}button{border:0;border-radius:12px;background:#1457bd;color:white;padding:14px;margin:5px 3px;cursor:pointer}button.secondary{background:#3c526d}textarea{width:100%;box-sizing:border-box;min-height:95px;border:1px solid #aab8c9;border-radius:10px;padding:12px;font-size:18px}label{display:block;font-weight:700;margin:18px 0 8px}.box{background:#eaf3ff;border-radius:12px;padding:14px;min-height:55px;white-space:pre-wrap;font-size:20px}#status{color:#075985;font-weight:600}small{color:#45566a;line-height:1.6}button:focus-visible,textarea:focus-visible{outline:3px solid orange}
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.talk button{margin:0;min-height:130px;font-size:26px;font-weight:700;line-height:1.5}
+.talk button small{display:block;color:inherit;font-size:14px;font-weight:400}
+#zh{background:#1457bd}#ja{background:#9b2c3f}
+.talk button.on{outline:5px solid orange}
+button:disabled{opacity:.45;cursor:default}
+</style></head><body><main><h2>🎙️ 中日口譯｜中日通訳</h2><p>誰要說話，就按自己的按鈕。<br>話すときは、自分のボタンを押してください。</p><div class="talk"><button id="zh"></button><button id="ja"></button></div><p id="status" role="status" aria-live="polite">準備就緒</p><label>翻譯｜翻訳</label><div class="box" id="output" aria-live="polite" style="font-size:28px">—</div><button id="speak">🔊 再聽一次｜もう一度</button><button id="stop" class="secondary">停止播放｜停止</button><label for="input">原文（聽錯可修改後按「翻譯」）</label><textarea id="input" placeholder="也可以點這裡，用鍵盤麥克風口述或打字"></textarea><button id="translate">翻譯｜翻訳</button><label>雙語紀錄｜履歴</label><div id="history" class="box" style="font-size:15px">尚無紀錄</div><button id="save" class="secondary">下載紀錄</button><p><small>注意：語音辨識由瀏覽器提供，聲音可能傳送至 Apple 或 Google。內建句型以外的句子，若瀏覽器內建翻譯無法使用，會傳送到第三方服務 MyMemory。請勿輸入或說出機密、客戶或個人資料。翻譯可能有誤，重要內容請再確認。<br>ご注意：音声や文章は外部サービスに送信される場合があります。機密情報は話さないでください。</small></p></main><script>
 (()=>{const $=x=>document.getElementById(x);let dir='zh-ja',records=[];const pairs=[['早安。','おはようございます。'],['謝謝。','ありがとうございます。'],['請再說一次。','もう一度お願いします。'],['請說慢一點。','もう少しゆっくり話してください。'],['目前還在調查中。','現在も調査中です。'],['我們需要確認原因。','原因を確認する必要があります。'],['這批玻纖布的品質還需要進一步確認。','このロットのガラスクロスの品質については、さらに確認が必要です。'],['目前我們懷疑 Silane 循環管路內的殘留物脫落，造成玻纖布表面污染。','現時点では、シラン循環配管内の残留物が剥離し、ガラスクロス表面の汚染につながった可能性があると考えています。'],['關於原因，目前仍在調查中。','原因については、まだ調査中です。']];const bytes=s=>new TextEncoder().encode(s).length;
 function chunks(text){const out=[];let cur='';for(const part of text.match(/[^。！？!?；;\n，,、]*[。！？!?；;\n，,、]?/g).filter(Boolean)){if(cur&&bytes(cur+part)>450){out.push(cur);cur=''}for(const ch of part){if(bytes(cur+ch)>450){out.push(cur);cur=''}cur+=ch}}if(cur)out.push(cur);return out.filter(c=>c.trim())}
 async function apiTranslate(text,d){const pair=d==='zh-ja'?'zh-TW|ja-JP':'ja-JP|zh-TW';const result=[];for(const c of chunks(text)){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);try{const res=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(c)+'&langpair='+encodeURIComponent(pair),{signal:ctl.signal,referrerPolicy:'no-referrer'});const data=await res.json();if(res.status===429||data.quotaFinished||Number(data.responseStatus)===429)throw new Error('quota');if(!res.ok||Number(data.responseStatus)!==200||!data.responseData||!data.responseData.translatedText)throw new Error('api');const el=document.createElement('textarea');el.innerHTML=data.responseData.translatedText;result.push(el.value)}finally{clearTimeout(timer)}}return result.join('')}
-const norm=s=>s.trim().replace(/[。.!！?？，,、\s]/g,'').toLowerCase();function setDir(d){dir=d;$('mode').textContent=d==='zh-ja'?'目前：中文 → 日文':'目前：日文 → 繁體中文';$('input').value='';$('output').textContent='等待輸入'}$('zh').onclick=()=>setDir('zh-ja');$('ja').onclick=()=>setDir('ja-zh');$('translate').onclick=async()=>{const text=$('input').value.trim(),d=dir;if(!text){$('status').textContent='請先輸入或口述';return}const btn=$('translate');btn.disabled=true;let out='',source='內建句型',error='';try{const found=pairs.find(p=>norm(p[d==='zh-ja'?0:1])===norm(text));if(found)out=found[d==='zh-ja'?1:0];else{$('output').textContent='翻譯中…';$('status').textContent='翻譯中…';try{if(self.Translator && typeof self.Translator.create==='function'){const t=await self.Translator.create({sourceLanguage:d==='zh-ja'?'zh-Hant':'ja',targetLanguage:d==='zh-ja'?'ja':'zh-Hant'});out=await t.translate(text);source='瀏覽器內建翻譯'}}catch(e){out=''}if(!out){try{out=await apiTranslate(text,d);source='MyMemory 線上翻譯'}catch(e){error=e.message}}}if(d!==dir){$('status').textContent='已切換方向，請重新翻譯';return}if(!out){$('output').textContent=error==='quota'?'今日免費翻譯額度已用完，明天再試。':'翻譯失敗，請確認網路後再試一次。';$('status').textContent='未翻譯';return}$('output').textContent=out;records.push({dir:d,text,out});$('history').textContent=records.map((r,i)=>`${i+1}. ${r.text}\n→ ${r.out}`).join('\n\n');$('status').textContent='翻譯完成（'+source+'）';}finally{btn.disabled=false}};
-function setStatus(message){$('status').textContent=message;}
-$('speak').onclick=()=>{
-  const text=$('output').textContent;
-  if(!text || text==='等待輸入' || !records.length || records[records.length-1].out!==text)return;
-  try{
-    const synth=self.speechSynthesis;
-    if(!synth || typeof self.SpeechSynthesisUtterance!=='function')throw new Error('Speech synthesis unavailable');
-    synth.cancel();
-    const utterance=new self.SpeechSynthesisUtterance(text);
-    utterance.lang=dir==='zh-ja'?'ja-JP':'zh-TW';
-    utterance.onerror=e=>{if(e.error!=='canceled' && e.error!=='interrupted')setStatus('此預覽或瀏覽器無法播放語音。');};
-    synth.speak(utterance);
-  }catch(e){setStatus('此預覽或瀏覽器無法播放語音。');}
-};
-$('stop').onclick=()=>{
-  try{
-    const synth=self.speechSynthesis;
-    if(!synth || typeof synth.cancel!=='function')throw new Error('Speech synthesis unavailable');
-    synth.cancel();
-  }catch(e){setStatus('此預覽或瀏覽器無法停止語音播放。');}
-};
-$('mic').onclick=()=>{
-  const fallback='此預覽或瀏覽器無法使用網頁語音辨識，請改用 iPhone 鍵盤麥克風或輸入文字。';
-  try{
-    const policy=document.permissionsPolicy || document.featurePolicy;
-    const Recognition=self.SpeechRecognition || self.webkitSpeechRecognition;
-    if(typeof Recognition!=='function' || (policy && typeof policy.allowsFeature==='function' && !policy.allowsFeature('microphone')))throw new Error('Microphone unavailable');
-    const recognition=new Recognition();
-    recognition.lang=dir==='zh-ja'?'zh-TW':'ja-JP';
-    recognition.onresult=e=>{
-      const result=e.results && e.results[0] && e.results[0][0];
-      if(!result){setStatus(fallback);return;}
-      $('input').value=result.transcript;
-      setStatus('辨識完成，請點翻譯');
-    };
-    recognition.onerror=()=>setStatus(fallback);
-    recognition.onend=()=>{if($('status').textContent==='正在聆聽…')setStatus('語音辨識已結束，請再試一次或輸入文字。');};
-    setStatus('正在聆聽…');
-    recognition.start();
-  }catch(e){setStatus(fallback);$('input').focus();}
-};
-$('save').onclick=()=>{
-  if(!records.length){setStatus('尚無紀錄');return;}
-  try{
-    if(self.top!==self)throw new Error('Download unavailable in embedded preview');
-    const text=records.map(r=>r.text+'\n'+r.out).join('\n\n');
-    const url=self.URL.createObjectURL(new self.Blob([text],{type:'text/plain;charset=utf-8'}));
-    try{
-      const a=document.createElement('a');
-      a.href=url;
-      a.download='中日口譯紀錄.txt';
-      a.click();
-    }finally{setTimeout(()=>self.URL.revokeObjectURL(url),1000);}
-  }catch(e){setStatus('此預覽或瀏覽器無法下載，請選取並複製上方的雙語紀錄。');}
-};
+const norm=s=>s.trim().replace(/[。.!！?？，,、\s]/g,'').toLowerCase();const LABEL={'zh-ja':['zh','🎤 中文','按一下說話','■ 說完了','再按一下結束'],'ja-zh':['ja','🎤 日本語','押して話す','■ 終わり','もう一度押すと終了']};
+const Recognition=self.SpeechRecognition||self.webkitSpeechRecognition;
+const translators={};
+let rec=null,busy=false,lastOut='',lastDir='zh-ja';
+function setStatus(m){$('status').textContent=m}
+function paint(){for(const d in LABEL){const [id,title,hint,stopTitle,stopHint]=LABEL[d],on=!!rec&&dir===d,b=$(id);b.innerHTML=(on?stopTitle:title)+'<small>'+(on?stopHint:hint)+'</small>';b.className=on?'on':'';b.disabled=busy||(!!rec&&!on)}$('translate').disabled=busy||!!rec}
+function getTranslator(d){if(!self.Translator||typeof self.Translator.create!=='function')return null;if(!translators[d]){try{translators[d]=self.Translator.create({sourceLanguage:d==='zh-ja'?'zh-Hant':'ja',targetLanguage:d==='zh-ja'?'ja':'zh-Hant'});translators[d].catch(()=>{delete translators[d]})}catch(e){return null}}return translators[d]}
+const within=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+function unlockSpeech(){try{const u=new self.SpeechSynthesisUtterance(' ');u.volume=0;self.speechSynthesis.speak(u)}catch(e){}}
+function stopSpeech(){try{self.speechSynthesis.cancel()}catch(e){}}
+function say(){if(!lastOut)return;try{stopSpeech();const u=new self.SpeechSynthesisUtterance(lastOut);u.lang=lastDir==='zh-ja'?'ja-JP':'zh-TW';u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')setStatus('無法自動播放，請按「再聽一次」。')};self.speechSynthesis.speak(u)}catch(e){setStatus('此瀏覽器無法播放語音。')}}
+async function run(){const text=$('input').value.trim(),d=dir;if(busy)return;if(!text){setStatus('沒有聽到內容，請再試一次。');return}busy=true;paint();lastOut='';$('output').textContent='翻譯中…';setStatus('翻譯中…');let out='',error='';try{const found=pairs.find(p=>norm(p[d==='zh-ja'?0:1])===norm(text));if(found)out=found[d==='zh-ja'?1:0];else{const t=getTranslator(d);if(t){try{out=await within(t.then(x=>x.translate(text)),6000)}catch(e){out=''}}if(!out){try{out=await apiTranslate(text,d)}catch(e){error=e.message}}}if(!out){$('output').textContent=error==='quota'?'今日免費翻譯額度已用完。':'翻譯失敗，請確認網路後再試。';setStatus('未翻譯');return}lastOut=out;lastDir=d;$('output').textContent=out;records.push({dir:d,text,out});$('history').textContent=records.map((r,i)=>`${i+1}. ${r.text}\n→ ${r.out}`).join('\n\n');setStatus('翻譯完成');say()}finally{busy=false;paint()}}
+function pick(d){if(dir!==d){dir=d;$('input').value='';$('output').textContent='—';lastOut=''}}
+function typeInstead(msg){rec=null;paint();setStatus(msg+'請點下方輸入框，用鍵盤麥克風口述，再按「翻譯」。');$('input').focus()}
+function talk(d){if(rec){rec.stop();return}if(busy)return;stopSpeech();unlockSpeech();pick(d);getTranslator(d);$('input').value='';$('output').textContent='—';lastOut='';if(typeof Recognition!=='function'){typeInstead('此瀏覽器不支援語音辨識，');return}let failed='';const r=new Recognition();r.lang=d==='zh-ja'?'zh-TW':'ja-JP';r.interimResults=true;r.continuous=false;r.onresult=e=>{$('input').value=Array.from(e.results).map(x=>x[0].transcript).join('')};r.onerror=e=>{failed=e.error||'error'};r.onend=()=>{rec=null;paint();if(failed&&failed!=='no-speech'&&failed!=='aborted'){typeInstead(failed==='not-allowed'||failed==='service-not-allowed'?'沒有麥克風或語音辨識權限，':'語音辨識失敗，');return}run()};try{rec=r;r.start();paint();setStatus(d==='zh-ja'?'正在聽中文…':'日本語を聞いています…')}catch(e){typeInstead('語音辨識無法啟動，')}}
+$('zh').onclick=()=>talk('zh-ja');$('ja').onclick=()=>talk('ja-zh');
+$('translate').onclick=()=>{unlockSpeech();const t=$('input').value;if(/[\u3040-\u30ff]/.test(t))dir='ja-zh';else if(/[們這個嗎麼請說]/.test(t))dir='zh-ja';run()};
+$('speak').onclick=say;$('stop').onclick=stopSpeech;
+$('save').onclick=()=>{if(!records.length){setStatus('尚無紀錄');return}const url=URL.createObjectURL(new Blob([records.map(r=>r.text+'\n'+r.out).join('\n\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='中日口譯紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+paint();
 })();
 </script></body></html>
